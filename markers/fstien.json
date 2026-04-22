@@ -1,0 +1,241 @@
+{
+  "metadata": {
+    "text": "Frankenstein (1818 edition)",
+    "version": "V14",
+    "segments": 9,
+    "note": "Hand-tuned markers developed through iterative refinement and validation against actual text"
+  },
+  
+  "characters": {
+    "main_plot": [
+      "victor",
+      "frankenstein",
+      "elizabeth",
+      "clerval",
+      "henry",
+      "william",
+      "justine",
+      "walton",
+      "alphonse"
+    ],
+    "all_named_entities": [
+      "frankenstein",
+      "victor",
+      "creature",
+      "monster",
+      "elizabeth",
+      "clerval",
+      "henry",
+      "william",
+      "justine",
+      "walton",
+      "alphonse",
+      "safie",
+      "felix",
+      "de lacey",
+      "agatha",
+      "caroline",
+      "beaufort",
+      "ingolstadt",
+      "arctic"
+    ]
+  },
+
+  "stopwords": [
+    "the", "and", "for", "that", "with", "this", "from", "have", "were", "which", "would", "their", "there", "about",
+    "into", "upon", "been", "them", "they", "then", "than", "when", "what", "your", "will", "shall", "could", "should",
+    "might", "must", "more", "most", "very", "some", "such", "each", "much", "many", "only", "also", "again", "still",
+    "where", "while", "whose", "being", "because", "through", "these", "those", "under", "over", "between", "after",
+    "before", "every", "never", "always", "among", "although", "however", "without", "within", "towards", "toward",
+    "onto", "off", "out", "our", "his", "her", "hers", "him", "she", "he", "it", "its", "they", "theirs", "you",
+    "your", "yours", "we", "us", "was", "had", "has", "did", "does", "but", "not", "are", "all", "any", "can", "may", "own",
+    "said", "say", "one", "two", "three", "who", "whom", "why", "how", "let", "yet", "nor", "himself", "herself", "itself",
+    "themselves", "my", "mine", "me", "i", "a", "an", "of", "to", "in", "on", "at", "by", "as", "or", "if", "is", "be", "do",
+    "now", "even", "just", "so", "no", "up", "down", "here", "too", "got", "get", "well", "way", "though", "then", "when",
+    "upon", "could", "would", "should", "shall", "indeed", "perhaps", "still", "though", "whilst", "neither", "either"
+  ],
+
+  "vague_words": [
+    "felt", "feeling", "thought", "seemed", "appeared", "looked", "heart", "soul",
+    "bosom", "mind", "spirit", "spirits", "nature", "human", "world", "life", "time",
+    "eyes", "day", "night", "man", "men", "little", "great", "good", "long", "every",
+    "first", "last", "old", "new", "dear", "poor", "own", "same", "made", "went",
+    "came", "know", "think", "see", "told", "heard", "turned", "gave"
+  ],
+
+  "plot_verbs": [
+    "murdered", "murder", "killed", "kill", "created", "create", "died", "death", "dead",
+    "strangled", "condemned", "accused", "demanded", "destroyed", "fled", "pursued",
+    "executed", "perished", "threatened", "confessed", "discovered", "reanimated",
+    "animated", "infusing", "bestow", "lifeless", "inanimate", "revenge", "vengeance",
+    "victim", "crime", "last victim", "abandoned", "suffered", "misery", "wretched"
+  ],
+
+  "segment_themes": {
+    "1": [
+      "walton", "north", "discovery", "enterprise", "undertaking", "stranger", "misfortune", "fate", "knowledge", "wisdom",
+      "expedition", "favourite dream", "early years", "resolve", "ardour",
+      "formed for peaceful", "destroyed me", "unparalleled misfortunes"
+    ],
+    "2": [
+      "ingolstadt", "professor", "study", "natural philosophy", "chemistry", "graveyard", "dead", "two years", "infusing", "animate", "laboratory",
+      "worked hard for nearly two years", "sole purpose of infusing life", "inanimate body", "infusing life into an inanimate"
+    ],
+    "3": [
+      "creature open", "dull yellow eye", "candle", "rain pattered", "horror", "disgust", "beautiful dream", "rushed out", "fled", "abandoned"
+    ],
+    "4": [
+      "william", "murdered", "strangled", "justine", "accused", "condemned", "innocent", "murderer", "innocence", "i am the cause"
+    ],
+    "5": [
+      "was i then a monster", "blot upon the earth", "all men fled", "all men disowned",
+      "at first i started back", "mirror", "miserable deformity", "poor helpless miserable wretch",
+      "wretched", "outcast", "i knew and could distinguish nothing", "feeling pain invade"
+    ],
+    "6": [
+      "demand", "create a female", "companion", "you must create", "female for me", "if you refuse", "destroy", "threatened", "i will leave you", "no fellow feeling", "denied",
+      "feelings of revenge and hatred", "felix darted", "tore me from", "struck me violently", "first time the feelings of revenge"
+    ],
+    "7": [
+      "clerval", "henry", "ireland", "scotland", "elizabeth", "marry", "wedding", "female creature", "destroyed", "tore to pieces", "threw into the sea",
+      "murder of clerval", "william justine and clerval", "infernal machinations", "execution of justine"
+    ],
+    "8": [
+      "elizabeth was dead", "lifeless and inanimate", "pale and distorted", "strangled", "last friend", "grief", "died of grief", "pursuit", "revenge",
+      "lifeless form of henry clerval", "murderer of william", "murderer of william, of justine", "point of death", "called myself the murderer"
+    ],
+    "9": [
+      "last victim", "polar", "arctic", "ice", "walton", "i shall die", "miserable and the abandoned", "spurned", "remorse", "no guilt", "farewell", "cease to exist"
+    ]
+  },
+
+  "plot_phrase_groups": {
+    "creation": [
+      "infusing life", "inanimate body", "bestow animation", "bestowing animation",
+      "lifeless matter", "cause of generation", "sole purpose", "dull yellow eye",
+      "creature open", "candle was nearly burnt", "rain pattered", "one in the morning",
+      "breathed hard", "convulsive motion",
+      "worked hard for nearly two years", "sole purpose of infusing life",
+      "infusing life into an inanimate", "two years"
+    ],
+    "murder": [
+      "william is dead", "william was dead", "strangled", "lifeless form",
+      "true murderer", "not in deed",
+      "justine died", "justine was executed", "accused of murder", "condemned", "blood of innocence"
+    ],
+    "demand": [
+      "create a female", "female for me", "companion for me", "you must create",
+      "creature of another sex", "interchange of sympathies", "if you refuse", "i will leave",
+      "glut the maw", "destroy your creature", "my mate", "my companion"
+    ],
+    "revenge": [
+      "revenge", "vengeance", "pursue my enemy", "i will pursue",
+      "hatred filled", "my destroyer", "destroy my destroyer", "demon", "fiend", "pursuit of the enemy",
+      "feelings of revenge and hatred filled", "first time the feelings of revenge",
+      "vowed eternal hatred", "deep and deadly revenge"
+    ],
+    "death_of": [
+      "elizabeth was dead", "elizabeth had been murdered",
+      "she was there, lifeless", "she was there lifeless", "thrown across the bed",
+      "pale and distorted features", "she was dead",
+      "lifeless and inanimate", "lifeless form of henry",
+      "william is dead", "sweet child whose smiles",
+      "last victim", "my last victim", "father died", "died of grief",
+      "murder of clerval", "execution of justine", "william, justine, and clerval",
+      "infernal machinations",
+      "lifeless form of henry clerval", "murderer of william, of justine",
+      "called myself the murderer"
+    ],
+    "ending": [
+      "miserable and the abandoned", "spurned at", "i shall die", "repose in peace",
+      "no guilt no mischief", "my crimes", "polar ice", "farewell", "cease to exist",
+      "wretch whom i created", "what have i done"
+    ]
+  },
+
+  "subplot_markers": [
+    "safie", "de lacey", "felix", "agatha", "the turk", "leghorn",
+    "arabian", "convent", "boarder", "mustapha", "paris",
+    "native country", "perpetual exile", "confined for five",
+    "orphan and a beggar", "means of subsistence", "her father grew",
+    "her father died"
+  ],
+
+  "wrong_segment_penalties": {
+    "4": [
+      "glut the maw",
+      "you must create a female",
+      "create a female for me"
+    ]
+  },
+
+  "blacklist_phrases": [
+    "yesterday the stranger said to me"
+  ],
+
+  "segment_contexts": [
+    "Walton's letters — Walton describes his polar expedition and introduces the rescued stranger, Victor Frankenstein",
+    "Victor's account of his obsessive years of study and the creation of the creature at Ingolstadt",
+    "Victor's account of the creature's first moments of life; also covers the early aftermath including William's murder",
+    "Victor's account of Justine's false accusation and execution for the murder of William",
+    "The creature's own narration — discovering its monstrous nature after being abandoned by Victor",
+    "The creature's narration — being violently rejected by the De Lacey family, which triggers its hatred of humanity",
+    "Victor's account of the creature's ultimatum: create a female companion or face destruction of everyone Victor loves",
+    "Victor's account of discovering Clerval's murder and his own guilt over the deaths of William, Justine, and Clerval",
+    "Victor's account of Elizabeth's murder on their wedding night, and the creature's final monologue in the Arctic"
+  ],
+
+  "penalty_weights": {
+    "dialogue_sprawl": 3.0,
+    "specificity": 4.5,
+    "narrative_distance": 2.5,
+    "subplot": 3.5,
+    "wrong_segment": 15.0,
+    "blacklist": 15.0,
+    "opening_quote": 3.5,
+    "pronoun_start": 0.3,
+    "punctuation_end": 0.8
+  },
+
+  "scoring_weights": {
+    "local_tfidf": 0.6,
+    "global_tfidf": 0.5,
+    "entity_bonus": 1.5,
+    "plot_score_multiplier": 1.8,
+    "segment_phase_bonus": 1.5,
+    "length_bonus_short": -1.5,
+    "length_bonus_medium": 2.0,
+    "length_bonus_long": 1.5,
+    "length_bonus_very_long": 0.8,
+    "edge_position": 0.4
+  },
+
+  "optimization_weights": {
+    "sentence_part": 2.0,
+    "coverage_part": 0.6,
+    "redundancy_part": -3.5,
+    "theme_coverage_part": 1.5
+  },
+
+  "hyperparameters": {
+    "k_segments": 9,
+    "top_m_per_segment": 25,
+    "n_global_terms": 15,
+    "redundancy_threshold": 0.50
+  },
+
+  "sentence_constraints": {
+    "min_length": 50,
+    "max_length": 380,
+    "min_length_loose": 20
+  },
+
+  "notes": [
+    "V14 fixes: curly quote handling in dialogue sprawl penalty, blacklist for 'yesterday the stranger said to me' (prevents meta-narrative intrusion)",
+    "Segment 8 enhanced with confirmed Clerval death and multi-victim guilt sentences",
+    "Wrong-segment penalties prevent high-scoring demand sentences from colonizing Segment 4",
+    "Opening quote penalty suppresses dialogue-heavy sentences",
+    "Entity bonus gated on both named entity presence AND plot verb presence (prevents generic mentions)",
+    "Narrative distance penalty applied only to Segments 4-6 to keep main plot in focus"
+  ]
+}

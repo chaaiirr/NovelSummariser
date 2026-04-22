@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Σummarizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  /* Palette */
+  --bg:#F8F7F5;
+  --bg-alt:#F0EDE8;
+  --dark:#111110;
+  --dark-2:#161614;
+  --dark-3:#1C1C1A;
+  --mid:#2E2E2C;
+  /* Ink */
+  --ink:#111110;
+  --ink-mid:#4B4B47;
+  --ink-faint:#6B6B65;
+  /* Accent — terracotta/salmon, interactive states only */
+  --salmon:#C07258;
+  /* Rules */
+  --rule:#DEDAD3;
+  --rule-dark:rgba(255,255,255,0.07);
+  /* States */
+  --success:#2D6040;
+  --success-lt:#E0F0E6;
+  --danger:#8A2A1A;
+  --danger-lt:#F5E0DC;
+  --nav-h:64px;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.7;
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  animation:pagein 0.5s ease both
+}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:0.01ms!important;
+  }
+  html{scroll-behavior:auto}
+}
+
+/* ─── NAV ────────────────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;
+  transition:background 0.3s
+}
+nav.scrolled{background:var(--dark)}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:400;
+  color:#F8F7F5;letter-spacing:0.01em;text-decoration:none
+}
+.nav-logo .sigma{color:var(--salmon);font-style:italic}
+.nav-links{display:flex;align-items:center;gap:2.5rem}
+.nav-links a{
+  font-size:0.68rem;font-weight:400;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(248,247,245,0.55);text-decoration:none;
+  transition:color 0.2s
+}
+.nav-links a:hover{color:#F8F7F5}
+
+/* ─── HERO ───────────────────────────────────────────────────────────── */
+.hero{
+  min-height:100vh;
+  background:var(--dark);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 3rem 6rem;
+  position:relative;overflow:hidden
+}
+/* Grid overlay and radial glow removed — dark background breathes */
+.hero::before,.hero::after{display:none}
+
+.hero-content{position:relative;z-index:2;max-width:860px}
+.hero-eyebrow{
+  font-size:0.62rem;font-weight:400;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(248,247,245,0.38);
+  margin-bottom:2.5rem;
+  display:flex;align-items:center;gap:1rem
+}
+.hero-eyebrow::before{
+  content:'';width:24px;height:1px;
+  background:rgba(248,247,245,0.2);flex-shrink:0
+}
+.hero-headline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(4.5rem,11vw,9rem);
+  font-weight:300;color:#F8F7F5;
+  line-height:0.9;letter-spacing:-0.02em;
+  margin-bottom:2.5rem
+}
+.hero-headline .sigma{color:var(--salmon);font-style:italic}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:300;font-style:italic;
+  color:rgba(248,247,245,0.42);
+  max-width:460px;line-height:1.65;margin-bottom:3.5rem
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:0.9rem;
+  font-size:0.67rem;font-weight:400;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:rgba(248,247,245,0.55);
+  text-decoration:none;border:none;
+  border-bottom:1px solid rgba(248,247,245,0.18);
+  padding-bottom:4px;background:none;cursor:pointer;
+  transition:color 0.2s,border-color 0.2s
+}
+.hero-cta:hover{color:#F8F7F5;border-color:rgba(248,247,245,0.4)}
+.hero-cta-arrow{transition:transform 0.2s}
+.hero-cta:hover .hero-cta-arrow{transform:translateX(4px)}
+
+.scroll-hint{
+  position:absolute;bottom:2.5rem;right:3rem;
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;z-index:2
+}
+.scroll-hint span{
+  font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(248,247,245,0.2);writing-mode:vertical-rl
+}
+.scroll-line{
+  width:1px;height:40px;
+  background:rgba(248,247,245,0.18);
+  animation:scrollDown 2s ease-in-out infinite
+}
+@keyframes scrollDown{
+  0%{transform:scaleY(0);transform-origin:top;opacity:1}
+  50%{transform:scaleY(1);transform-origin:top;opacity:1}
+  100%{transform:scaleY(1);transform-origin:bottom;opacity:0}
+}
+
+/* ─── OVERLINE / TITLES ──────────────────────────────────────────────── */
+.overline{
+  font-size:0.6rem;font-weight:400;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--ink-faint);
+  display:flex;align-items:center;gap:0.9rem;
+  margin-bottom:1.25rem
+}
+.overline::before{
+  content:'';width:20px;height:1px;
+  background:var(--ink-faint);flex-shrink:0
+}
+/* On dark sections the overline inverts */
+.pipeline-section .overline{color:rgba(248,247,245,0.35)}
+.pipeline-section .overline::before{background:rgba(248,247,245,0.2)}
+
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.25rem,4.5vw,3.5rem);
+  font-weight:300;color:var(--ink);
+  line-height:1.05;letter-spacing:-0.01em
+}
+.section-title.light{color:#F8F7F5}
+
+/* ─── MODES ──────────────────────────────────────────────────────────── */
+.modes-section{background:var(--bg);padding:6rem 3rem 0;border-bottom:none}
+.modes-inner{max-width:960px;margin:0 auto;padding-bottom:5rem}
+
+/* Grid gap acts as a 1px hairline rule between cards */
+.modes-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;margin-top:3rem;
+  border:1px solid var(--rule);
+  background:var(--rule)
+}
+.mode-card{
+  background:var(--bg);
+  position:relative;overflow:hidden;cursor:pointer;
+  min-height:260px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:2.5rem;
+  transition:background 0.2s
+}
+/* Remove all radial overlays */
+.mode-card::after,
+.mode-card.frankenstein::after,
+.mode-card.upload::after{display:none}
+
+.mode-card:hover{background:var(--bg-alt)}
+.mode-bg-num{display:none}
+.mode-card-content{position:relative;z-index:2}
+
+.mode-tag{
+  font-size:0.58rem;font-weight:400;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:0.75rem
+}
+.mode-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:300;color:var(--ink);
+  line-height:1.1;margin-bottom:0.75rem
+}
+.mode-desc{
+  font-size:0.775rem;font-weight:300;
+  color:var(--ink-mid);line-height:1.75;
+  max-width:300px;margin-bottom:1.5rem
+}
+.mode-arrow{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-size:0.6rem;font-weight:400;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-faint);transition:color 0.2s
+}
+.mode-card:hover .mode-arrow{color:var(--ink)}
+/* Selected: hairline dark inner border, no fill shift */
+.mode-card.selected{outline:1.5px solid var(--ink);outline-offset:0}
+.mode-card.selected .mode-tag{color:var(--ink-mid)}
+.mode-card.selected .mode-arrow{color:var(--ink)}
+
+/* ─── UPLOAD ─────────────────────────────────────────────────────────── */
+.upload-section{
+  background:var(--bg);padding:2.5rem 3rem 4rem;
+  display:none;border-top:1px solid var(--rule)
+}
+.upload-inner{max-width:560px;margin:0 auto}
+.upload-zone{
+  border:1px dashed var(--rule);
+  border-radius:2px;padding:3rem 2rem;
+  text-align:center;cursor:pointer;
+  transition:border-color 0.2s;
+  background:none
+}
+.upload-zone:hover{border-color:var(--ink-faint)}
+.upload-zone.dragover{border-color:var(--ink);border-style:dashed}
+.upload-zone.ready{border-color:var(--success);border-style:solid}
+.upload-zone.error{border-color:var(--danger)}
+.upload-icon{font-size:1.5rem;color:var(--ink-faint);display:block;margin-bottom:1rem}
+.upload-primary{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.125rem;font-weight:300;font-style:italic;
+  color:var(--ink-mid);margin-bottom:0.5rem
+}
+.upload-secondary{
+  font-size:0.67rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink-faint)
+}
+.upload-filename{font-size:0.82rem;color:var(--success);font-weight:400}
+input[type="file"]{display:none}
+.msg-box{font-size:0.78rem;padding:12px 16px;margin-top:10px;line-height:1.65;border-radius:2px}
+.msg-error{
+  color:var(--danger);background:rgba(138,42,26,0.05);
+  border-left:2px solid var(--danger);display:none
+}
+.msg-warn{
+  color:var(--ink-mid);background:rgba(192,114,88,0.06);
+  border-left:2px solid rgba(192,114,88,0.35);display:none
+}
+
+/* ─── RUN ────────────────────────────────────────────────────────────── */
+.run-section{
+  background:var(--dark);padding:3.5rem 3rem;
+  border-top:none;border-bottom:none
+}
+.run-inner{
+  max-width:560px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;
+  gap:2rem;flex-wrap:wrap
+}
+/* Run button: filled cream = "active run state" exception */
+.btn-run{
+  font-size:0.67rem;font-weight:400;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--dark);background:#F8F7F5;
+  border:1px solid #F8F7F5;
+  padding:14px 40px;cursor:pointer;
+  transition:background 0.2s,color 0.2s,border-color 0.2s;
+  white-space:nowrap;font-family:'Jost',sans-serif
+}
+.btn-run:hover{background:none;color:#F8F7F5;border-color:rgba(248,247,245,0.45)}
+.btn-run:disabled{opacity:0.3;cursor:not-allowed}
+.run-status{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-style:italic;
+  color:rgba(248,247,245,0.28)
+}
+.server-error{
+  margin:1.5rem auto 0;max-width:560px;
+  background:rgba(138,42,26,0.1);
+  border-left:2px solid rgba(138,42,26,0.5);
+  padding:1rem 1.25rem;font-size:0.78rem;
+  color:#f0a090;line-height:1.65;display:none
+}
+
+/* ─── PIPELINE ───────────────────────────────────────────────────────── */
+.pipeline-section{
+  background:var(--dark);padding:4rem 3rem;
+  border-top:1px solid var(--rule-dark);display:none
+}
+.pipeline-inner{max-width:560px;margin:0 auto}
+/* Border-wrap box removed — clean list */
+.pipeline-wrap{border:none}
+.stage-row{
+  display:flex;align-items:center;gap:1rem;
+  padding:10px 0 10px 1rem;
+  border-left:2px solid transparent;
+  transition:border-color 0.15s
+}
+.stage-row.running{border-left-color:var(--salmon)}
+.stage-row.done{border-left-color:transparent}
+
+.stage-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(255,255,255,0.1);flex-shrink:0;
+  transition:background 0.25s
+}
+.stage-dot.running{background:var(--salmon);animation:throb 1.1s ease-in-out infinite}
+.stage-dot.done{background:#5AAC7A}
+@keyframes throb{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.4;transform:scale(0.55)}
+}
+.stage-name{
+  flex:1;font-size:0.72rem;letter-spacing:0.03em;
+  color:rgba(248,247,245,0.25);font-weight:300
+}
+.stage-name.running{color:rgba(248,247,245,0.82)}
+.stage-name.done{color:rgba(248,247,245,0.32)}
+.stage-time{
+  font-size:0.6rem;letter-spacing:0.06em;
+  color:rgba(248,247,245,0.25)
+}
+
+/* ─── RESULTS ────────────────────────────────────────────────────────── */
+.results-section{
+  background:var(--bg);padding:5rem 3rem 7rem;
+  display:none;border-top:1px solid var(--rule)
+}
+.results-inner{max-width:680px;margin:0 auto}
+.results-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:3rem;padding-bottom:2rem;
+  border-bottom:1px solid var(--rule)
+}
+/* Hairline tab bar — no fill */
+.tab-bar{display:flex;gap:0}
+.tab{
+  font-size:0.6rem;font-weight:400;
+  letter-spacing:0.16em;text-transform:uppercase;
+  padding:8px 20px;
+  border:1px solid var(--rule);background:none;
+  color:var(--ink-faint);cursor:pointer;
+  transition:color 0.15s,border-color 0.15s;
+  font-family:'Jost',sans-serif
+}
+.tab:first-child{border-right:none}
+.tab:hover{color:var(--ink);border-color:var(--ink-mid)}
+.tab.active{color:var(--ink);border-color:var(--ink)}
+
+/* Sentence list: inline counter, no dark column */
+.sentence-list{display:flex;flex-direction:column;gap:0}
+.sentence-card{
+  display:flex;align-items:baseline;gap:1.5rem;
+  padding:1.5rem 0;
+  border-bottom:1px solid var(--rule);
+  background:none;overflow:visible;
+  animation:fadeUp 0.4s ease both;
+  /* no hover shadow */
+}
+.sentence-card:last-child{border-bottom:none}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+/* Inline ink-faint counter — replaces dark column */
+.s-num{
+  font-family:'Jost',sans-serif;
+  font-size:0.6rem;font-weight:400;
+  color:var(--ink-faint);letter-spacing:0.04em;
+  min-width:20px;text-align:right;flex-shrink:0;
+  padding-top:0.35rem;background:none
+}
+/* Remove alternating dark backgrounds */
+.sentence-card:nth-child(3n+2) .s-num{background:none}
+.sentence-card:nth-child(3n+3) .s-num{background:none}
+
+.s-body{flex:1;padding:0;background:none}
+.s-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.0625rem;font-weight:400;
+  color:var(--ink);line-height:1.8
+}
+.s-text.extracted{
+  font-style:italic;font-weight:300;
+  color:var(--ink-mid);font-size:1rem
+}
+.no-results{
+  text-align:center;padding:4rem 0;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-style:italic;color:var(--ink-faint)
+}
+.results-footer{
+  margin-top:2.5rem;padding-top:2rem;
+  border-top:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between
+}
+.results-note{
+  font-size:0.65rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--ink-faint)
+}
+/* Hairline ghost button */
+.btn-ghost{
+  font-family:'Jost',sans-serif;
+  font-size:0.6rem;font-weight:400;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:9px 22px;
+  border:1px solid var(--rule);background:none;
+  color:var(--ink-mid);cursor:pointer;
+  transition:border-color 0.2s,color 0.2s
+}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ─── FOOTER ─────────────────────────────────────────────────────────── */
+footer{background:var(--dark);padding:5rem 3rem 3rem}
+.footer-top{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:3rem;padding-bottom:4rem;
+  border-bottom:1px solid var(--rule-dark)
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.75rem;font-weight:300;
+  color:#F8F7F5;margin-bottom:1rem
+}
+.footer-logo .sigma{color:var(--salmon);font-style:italic}
+.footer-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.9375rem;font-style:italic;
+  color:rgba(248,247,245,0.32);line-height:1.75
+}
+.footer-col-title{
+  font-size:0.57rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(248,247,245,0.38);margin-bottom:1.5rem
+}
+.footer-col-body{
+  font-size:0.78rem;font-weight:300;
+  color:rgba(248,247,245,0.28);line-height:2
+}
+.footer-bottom{
+  padding-top:2rem;
+  display:flex;align-items:center;justify-content:space-between
+}
+.footer-copy{
+  font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(248,247,245,0.22)
+}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="#"><span class="sigma">Σ</span>ummarizer</a>
+  <div class="nav-links">
+    <a href="#summarise">Summarize</a>
+    <a href="#how-it-works">How it works</a>
+  </div>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Literary Summarisation Reinvented</div>
+    <h1 class="hero-headline"><span class="sigma">Σ</span>ummarizer</h1>
+    <p class="hero-sub">Every character. Every arc. In order.</p>
+    <button class="hero-cta" onclick="document.getElementById('summarise').scrollIntoView({behavior:'smooth'})">
+      Begin summarising <span class="hero-cta-arrow">→</span>
+    </button>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+
+<div class="modes-section" id="summarise">
+  <div class="modes-inner">
+    <div class="overline">Choose your text</div>
+    <h2 class="section-title">What would you<br>like to summarize?</h2>
+    <div class="modes-grid">
+
+      <div class="mode-card frankenstein" id="card-frank" onclick="setSource('frankenstein')">
+        <div class="mode-bg-num">01</div>
+        <div class="mode-card-content">
+          <p class="mode-tag">Included · Hand-tuned</p>
+          <h3 class="mode-title">Frankenstein<br>(1818)</h3>
+          <p class="mode-desc">Mary Shelley. Fully calibrated marker file — 14 rounds of refinement. Nine narrative stages. Ready to run.</p>
+          <span class="mode-arrow">Select <span>→</span></span>
+        </div>
+      </div>
+
+      <div class="mode-card upload" id="card-upload" onclick="setSource('upload')">
+        <div class="mode-bg-num">02</div>
+        <div class="mode-card-content">
+          <p class="mode-tag">Custom · Any novel</p>
+          <h3 class="mode-title">Upload your<br>own text</h3>
+          <p class="mode-desc">Any plain .txt file. Markers auto-generated via Ollama. Upload, run, and explore the structure of your own text.</p>
+          <span class="mode-arrow">Select <span>→</span></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="upload-section" id="upload-section">
+  <div class="upload-inner">
+    <div class="overline">Upload file</div>
+    <div class="upload-zone" id="dropzone"
+         onclick="document.getElementById('fileInput').click()"
+         ondragover="onDragOver(event)" ondragleave="onDragLeave()" ondrop="onDrop(event)">
+      <span class="upload-icon">↑</span>
+      <p class="upload-primary" id="upload-primary">Drop a .txt file here, or click to browse</p>
+      <p class="upload-secondary" id="upload-secondary">Plain text · .txt only · max 5 MB</p>
+      <p class="upload-filename" id="upload-filename" style="display:none"></p>
+    </div>
+    <div class="msg-box msg-error" id="file-error"></div>
+    <div class="msg-box msg-warn" id="warn-box">Markers are auto-generated by a small model. After the run, verify extracted sentences and edit markers/auto_generated_*.json to improve results.</div>
+    <input type="file" id="fileInput" accept=".txt" onchange="onFileSelect(event)">
+  </div>
+</div>
+
+<div class="run-section">
+  <div class="run-inner">
+    <button class="btn-run" id="runBtn" onclick="runPipeline()">Run pipeline</button>
+    <span class="run-status" id="runStatus"></span>
+  </div>
+  <div class="server-error" id="serverError"></div>
+</div>
+
+<div class="pipeline-section" id="pipeline-section">
+  <div class="pipeline-inner">
+    <div class="overline">Processing</div>
+    <div class="pipeline-wrap" id="pipelineWrap"></div>
+  </div>
+</div>
+
+<div class="results-section" id="results-section">
+  <div class="results-inner">
+    <div class="results-header">
+      <div>
+        <div class="overline">Output</div>
+        <h2 class="section-title" style="font-size:clamp(2rem,4vw,3rem)">Your summary</h2>
+      </div>
+      <div class="tab-bar">
+        <button class="tab active" id="tab-gen" onclick="switchTab('generated')">Generated</button>
+        <button class="tab" id="tab-ext" onclick="switchTab('extracted')">Extracted</button>
+      </div>
+    </div>
+    <div id="panel-generated" class="sentence-list"></div>
+    <div id="panel-extracted" class="sentence-list" style="display:none"></div>
+    <div class="results-footer">
+      <span class="results-note" id="results-note"></span>
+      <button class="btn-ghost" onclick="resetUI()">Start over</button>
+    </div>
+  </div>
+</div>
+
+<footer id="how-it-works">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo"><span class="sigma">Σ</span>ummarizer</div>
+      <p class="footer-tagline">Structured literary summarisation using integer linear programming and LLM rewriting.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">The pipeline</p>
+      <p class="footer-col-body">Text segmentation<br>Sentence scoring<br>ILP optimisation via HiGHS<br>LLM rewriting via Ollama</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Built with</p>
+      <p class="footer-col-body">Julia<br>HiGHS ILP solver<br>Ollama · qwen2.5:3b<br>HTML · CSS · JS</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">Σummarizer</span>
+    <span class="footer-copy">Every character. Every arc. In order.</span>
+  </div>
+</footer>
+
+<script>
+let source=null,uploadedFile=null,uploadedText=null,activeTab='generated';
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>80);
+});
+
+function setSource(s){
+  source=s;
+  document.getElementById('card-frank').classList.toggle('selected',s==='frankenstein');
+  document.getElementById('card-upload').classList.toggle('selected',s==='upload');
+  document.getElementById('upload-section').style.display=s==='upload'?'block':'none';
+  document.getElementById('runStatus').textContent='';
+  setTimeout(()=>document.querySelector('.run-section').scrollIntoView({behavior:'smooth',block:'center'}),300);
+}
+
+function onDragOver(e){e.preventDefault();document.getElementById('dropzone').classList.add('dragover')}
+function onDragLeave(){document.getElementById('dropzone').classList.remove('dragover')}
+function onDrop(e){e.preventDefault();document.getElementById('dropzone').classList.remove('dragover');const f=e.dataTransfer.files[0];if(f)processFile(f)}
+function onFileSelect(e){const f=e.target.files[0];if(f)processFile(f)}
+
+function processFile(f){
+  const err=document.getElementById('file-error'),fn=document.getElementById('upload-filename'),
+    pri=document.getElementById('upload-primary'),sec=document.getElementById('upload-secondary'),
+    dz=document.getElementById('dropzone'),warn=document.getElementById('warn-box');
+  err.style.display='none';dz.classList.remove('ready','error');
+  fn.style.display='none';pri.style.display='block';sec.style.display='block';warn.style.display='none';
+  if(!f.name.endsWith('.txt'))return showErr(err,dz,'Invalid file type — please upload a plain .txt file.');
+  if(f.size>5*1024*1024)return showErr(err,dz,'File too large — max 5 MB.');
+  if(f.size<500)return showErr(err,dz,'File too short — upload at least a few paragraphs.');
+  const r=new FileReader();
+  r.onload=ev=>{
+    uploadedText=ev.target.result;uploadedFile=f;
+    fn.textContent=f.name+' · '+(f.size/1024).toFixed(0)+' KB';
+    fn.style.display='block';pri.style.display='none';sec.style.display='none';
+    dz.classList.add('ready');warn.style.display='block';
+  };
+  r.readAsText(f);
+}
+function showErr(e,dz,m){e.textContent=m;e.style.display='block';dz.classList.add('error');uploadedFile=null;uploadedText=null}
+
+const SF=['Load text + markers/fstien.json','Chapter-aware segmentation (9 stages)','Sentence extraction + TF-IDF scoring','Per-sentence scoring via marker file','Shortlisting top candidates per segment','ILP optimisation via HiGHS','LLM rewriting via Ollama'];
+const SU=['Read + validate uploaded text','Generate marker JSON via Ollama','Validate + save marker file','Chapter-aware segmentation','Sentence extraction + TF-IDF scoring','Per-sentence scoring via marker file','Shortlisting top candidates per segment','ILP optimisation via HiGHS','LLM rewriting via Ollama'];
+
+async function runPipeline(){
+  const st=document.getElementById('runStatus');
+  if(!source){st.textContent='Please select a text above first.';return}
+  if(source==='upload'&&!uploadedFile){st.textContent='Please upload a .txt file first.';return}
+  st.textContent='';
+  const btn=document.getElementById('runBtn'),err=document.getElementById('serverError');
+  btn.disabled=true;err.style.display='none';
+  document.getElementById('results-section').style.display='none';
+  const stages=source==='frankenstein'?SF:SU;
+  const pd=document.getElementById('pipelineWrap'),ps=document.getElementById('pipeline-section');
+  ps.style.display='block';
+  pd.innerHTML=stages.map((s,i)=>`<div class="stage-row" id="sr${i}"><div class="stage-dot" id="sd${i}"></div><span class="stage-name" id="sn${i}">${s}</span><span class="stage-time" id="st${i}"></span></div>`).join('');
+  ps.scrollIntoView({behavior:'smooth',block:'start'});
+  const durs=source==='frankenstein'?[300,500,800,1000,400,600,0]:[200,0,300,500,800,1000,400,600,0];
+  const timers=[];
+  function startStage(i){
+    if(i>=stages.length)return;
+    document.getElementById('sd'+i).className='stage-dot running';
+    document.getElementById('sn'+i).className='stage-name running';
+    document.getElementById('sr'+i).className='stage-row running';
+    if(durs[i]>0)timers.push(setTimeout(()=>{doneStage(i);startStage(i+1)},durs[i]));
+  }
+  function doneStage(i){
+    document.getElementById('sd'+i).className='stage-dot done';
+    document.getElementById('sn'+i).className='stage-name done';
+    document.getElementById('sr'+i).className='stage-row done';
+  }
+  startStage(0);
+  const t0=Date.now();
+  try{
+    const body=source==='frankenstein'?{source:'frankenstein',k_segments:9}:{source:'upload',text:uploadedText,k_segments:9};
+    const resp=await fetch('/summarise',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const data=await resp.json();
+    timers.forEach(t=>clearTimeout(t));
+    if(!data.ok)throw new Error(data.error||'Server error');
+    for(let j=0;j<stages.length;j++)doneStage(j);
+    const elapsed=((Date.now()-t0)/1000).toFixed(1);
+    document.getElementById('st'+(stages.length-1)).textContent=elapsed+'s';
+    showResults(data.extracted,data.generated,elapsed);
+  }catch(e){
+    timers.forEach(t=>clearTimeout(t));
+    err.innerHTML=`<strong>Pipeline error:</strong> ${e.message}<br><span style="opacity:0.6;font-size:0.73rem;display:block;margin-top:6px;">Ensure Julia server is running: <code>julia ServerCombined.jl</code> and Ollama is on port 11434.</span>`;
+    err.style.display='block';btn.disabled=false;
+  }
+}
+
+function showResults(extracted,generated,elapsed){
+  const sec=document.getElementById('results-section');
+  sec.style.display='block';
+  renderPanel('panel-generated',generated,'generated');
+  renderPanel('panel-extracted',extracted,'extracted');
+  document.getElementById('results-note').textContent=(generated?generated.length:0)+' sentences · '+elapsed+'s';
+  switchTab(activeTab);
+  document.getElementById('runBtn').disabled=false;
+  setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),200);
+}
+
+function renderPanel(id,sentences,cls){
+  const el=document.getElementById(id);
+  if(!sentences||!sentences.length){el.innerHTML=`<p class="no-results">${cls==='generated'?'No generated output — check Ollama is running.':'No extracted sentences returned.'}</p>`;return}
+  el.innerHTML=sentences.map((s,i)=>`<div class="sentence-card" style="animation-delay:${i*55}ms"><div class="s-num">${i+1}</div><div class="s-body"><span class="s-text ${cls}">${esc(s)}</span></div></div>`).join('');
+}
+
+function switchTab(t){
+  activeTab=t;
+  document.getElementById('tab-gen').classList.toggle('active',t==='generated');
+  document.getElementById('tab-ext').classList.toggle('active',t==='extracted');
+  document.getElementById('panel-generated').style.display=t==='generated'?'flex':'none';
+  document.getElementById('panel-extracted').style.display=t==='extracted'?'flex':'none';
+}
+
+function resetUI(){
+  source=null;uploadedFile=null;uploadedText=null;activeTab='generated';
+  document.getElementById('card-frank').classList.remove('selected');
+  document.getElementById('card-upload').classList.remove('selected');
+  document.getElementById('upload-section').style.display='none';
+  document.getElementById('dropzone').classList.remove('ready','error','dragover');
+  document.getElementById('upload-filename').style.display='none';
+  document.getElementById('upload-primary').style.display='block';
+  document.getElementById('upload-secondary').style.display='block';
+  document.getElementById('file-error').style.display='none';
+  document.getElementById('warn-box').style.display='none';
+  document.getElementById('fileInput').value='';
+  document.getElementById('pipeline-section').style.display='none';
+  document.getElementById('results-section').style.display='none';
+  document.getElementById('serverError').style.display='none';
+  document.getElementById('runStatus').textContent='';
+  document.getElementById('runBtn').disabled=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+</script>
+</body>
+</html>
